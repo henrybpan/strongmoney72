@@ -115,18 +115,18 @@ audio.addEventListener('ended', () => {
   if (next) loadTrack(next);
 });
 
-const video = document.getElementById('video');
-
-video.addEventListener('click', (event) => {
-  event.preventDefault();
-  const frame = document.createElement('iframe');
-  frame.src = 'https://www.youtube-nocookie.com/embed/S6ahjNIXH8g?autoplay=1';
-  frame.title = 'James Pan Value Talk at GW';
-  frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  video.replaceChildren(frame);
-  video.removeAttribute('href');
-  audio.pause();
+document.querySelectorAll('.video').forEach((video) => {
+  video.addEventListener('click', (event) => {
+    event.preventDefault();
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${video.dataset.videoId}?autoplay=1`;
+    frame.title = video.getAttribute('aria-label');
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    video.replaceChildren(frame);
+    video.removeAttribute('href');
+    audio.pause();
+  });
 });
 
 window.addEventListener('resize', () => {

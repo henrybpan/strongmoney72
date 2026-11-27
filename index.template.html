@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="library.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,8 +22,10 @@
   <header class="site-header wrap">
     <a class="wordmark" href="#top">Strongmoney72</a>
     <nav aria-label="Sections">
+      <a href="#book">Book</a>
       <a href="#letters">Letters</a>
-      <a href="#talk">Talk</a>
+      <a href="#talks">Talks</a>
+      <a href="#library">Library</a>
       <a href="#audio">Audio</a>
       <a href="#notes">Notes</a>
     </nav>
@@ -30,21 +33,35 @@
 
   <main id="main">
     <section class="hero wrap" id="top">
-      <img class="hero-photo" src="assets/james-pan.jpg" alt="James Pan giving a talk" width="640" height="800">
       <div class="hero-text">
         <p class="eyebrow">James Pan · Value Investor Since 1998</p>
         <h1>Hi, I’m Jimmy.</h1>
-        <p class="role">Value investor, recovering engineer, and the principal of a small family office I started in 1998.</p>
-        <p class="tagline">“Not losing money is 80% of making money.”</p>
-        <p class="lede">Letters, a talk, audio, and reading notes on value investing.</p>
+        <p class="role">My <a href="#letters">letters</a> and other <a href="#notes">favorite readings</a> are below.</p>
+        <a class="btn btn-ink" href="https://link.amazon/B00Cyr5Dq" target="_blank" rel="noopener">Get Strong Money</a>
+        <a class="btn btn-email" target="_top" href="mailto:strongmoney72@gmail.com?subject=Strong%20Money%20email%20list&amp;body=Hi%20Jimmy%2C%0D%0A%0D%0APlease%20add%20me%20to%20your%20email%20list%20using%20this%20address.">Join the email list</a>
+      </div>
+      <img class="hero-photo" src="assets/james-pan.jpg" alt="James Pan giving a talk" width="640" height="800">
+    </section>
+
+    <section class="book" id="book" aria-labelledby="book-h">
+      <div class="book-inner wrap">
+        <a class="book-cover" href="https://link.amazon/B00Cyr5Dq" target="_blank" rel="noopener" aria-label="Strong Money on Amazon">
+          <img src="assets/strong-money-cover.jpg" alt="Cover of Strong Money: A Personal Guide to Financial Freedom by James Pan" width="640" height="896" loading="lazy">
+        </a>
+        <div>
+          <h2 id="book-h">Strong Money</h2>
+          <p class="book-sub">A Personal Guide to Financial Freedom</p>
+          <p class="book-cta">If you are interested in more, I wrote a book.</p>
+          <a class="btn btn-gold" href="https://link.amazon/B00Cyr5Dq" target="_blank" rel="noopener">Check it out here</a>
+        </div>
       </div>
     </section>
 
     <section class="section wrap" id="letters" aria-labelledby="letters-h">
       <h2 id="letters-h">Letters</h2>
       <ul class="rows">
-        <li><a class="row" href="letters/2025.html">
-          <span class="row-lead">2025</span>
+        <li class="latest-letter"><a class="row" href="letters/2025.html">
+          <span class="row-lead">Latest letter</span>
           <span class="row-title">Letter of November 2, 2025</span>
         </a></li>
         <li><a class="row" href="letters/2024.html">
@@ -58,15 +75,41 @@
       </ul>
     </section>
 
-    <section class="section wrap" id="talk" aria-labelledby="talk-h">
-      <h2 id="talk-h">Talk</h2>
-      <div class="talk">
-        <a class="video" id="video" href="https://www.youtube.com/watch?v=S6ahjNIXH8g" aria-label="Play James Pan Value Talk at GW">
-          <img src="https://i.ytimg.com/vi/S6ahjNIXH8g/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
-          <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-        </a>
-        <p class="caption"><strong>James Pan Value Talk at GW</strong><br>GW Ramsey Student Investment Fund, October 2013</p>
+    <section class="section wrap" id="talks" aria-labelledby="talks-h">
+      <h2 id="talks-h">Talks</h2>
+      <div class="talks">
+        <div>
+          <a class="video" href="https://www.youtube.com/watch?v=8Flci3xYJpo" data-video-id="8Flci3xYJpo" aria-label="Play James Pan Value Talk at George Washington University (2017)">
+            <img src="https://i.ytimg.com/vi/8Flci3xYJpo/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </a>
+          <p class="caption"><strong>James Pan Value Talk at George Washington University</strong><br>2017</p>
+        </div>
+        <div>
+          <a class="video" href="https://www.youtube.com/watch?v=S6ahjNIXH8g" data-video-id="S6ahjNIXH8g" aria-label="Play James Pan Value Talk at GW">
+            <img src="https://i.ytimg.com/vi/S6ahjNIXH8g/hqdefault.jpg" alt="" width="480" height="360" loading="lazy">
+            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          </a>
+          <p class="caption"><strong>James Pan Value Talk at GW</strong><br>GW Ramsey Student Investment Fund, October 2013</p>
+        </div>
       </div>
+    </section>
+
+    <section class="library" id="library" aria-labelledby="library-h">
+      <div class="wrap library-head">
+        <div>
+          <h2 id="library-h">Library</h2>
+          <p class="library-count" id="library-count"></p>
+        </div>
+        <div class="shelf-nav">
+          <button class="shelf-btn" type="button" data-shelf="-1" aria-label="Scroll the shelf left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="shelf-btn" type="button" data-shelf="1" aria-label="Scroll the shelf right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="shelf-wrap">
+        <div class="shelf" id="shelf" aria-label="Bookshelf"></div>
+      </div>
+      <p class="shelf-label wrap" id="shelf-label" aria-live="polite">Pick a book off the shelf.</p>
     </section>
 
     <section class="section wrap" id="audio" aria-labelledby="audio-h">
@@ -111,6 +154,9 @@
         </a></li>
       </ul>
     </section>
+    <section class="section wrap book-end">
+      <p>If you are interested in more, I wrote a book. <a href="https://link.amazon/B00Cyr5Dq" target="_blank" rel="noopener">Check it out here</a>.</p>
+    </section>
   </main>
 
   <footer class="site-footer wrap">
@@ -138,5 +184,23 @@
   </div>
 
   <script src="app.js" defer></script>
+  <script src="library.js" defer></script>
+
+  <dialog class="book-dialog" id="book-dialog" aria-labelledby="book-dialog-title">
+    <div class="book-dialog-inner">
+      <div class="book-dialog-media" id="book-dialog-media"></div>
+      <div>
+        <h3 id="book-dialog-title"></h3>
+        <p class="book-dialog-sub" id="book-dialog-sub"></p>
+        <p class="book-dialog-author" id="book-dialog-author"></p>
+        <div class="book-dialog-actions">
+          <button type="button" data-step="-1">← Previous</button>
+          <button type="button" data-step="1">Next →</button>
+          <a id="book-dialog-link" target="_blank" rel="noopener">Look it up ↗</a>
+          <button type="button" data-close>Close</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>
