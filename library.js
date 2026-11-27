@@ -5,7 +5,7 @@
   const BOOKS = [
     { slug: 'strong-money', title: 'Strong Money', subtitle: 'A Personal Guide to Financial Freedom', author: 'James Pan', spineAuthor: 'Pan', w: 74, h: 640, bg: '#0e0e0c', fg: '#d2a84a', font: 'sans', upper: true, cover: 'assets/strong-money-cover.jpg', own: true },
     { slug: 'almanack', title: 'Poor Charlie’s Almanack', subtitle: 'The Wit and Wisdom of Charles T. Munger', author: 'Edited by Peter D. Kaufman', spineAuthor: 'Munger', w: 150, h: 868, bg: '#6c2d19', fg: '#f3e6c4', font: 'serif' },
-    { slug: 'intelligent-investor', title: 'The Intelligent Investor', subtitle: 'Revised Edition', author: 'Benjamin Graham', spineAuthor: 'Graham', w: 136, h: 617, bg: '#fbd767', fg: '#2d281b', font: 'sans', upper: true },
+    { slug: 'intelligent-investor', title: 'The Intelligent Investor', subtitle: 'Revised Edition, updated with new commentary by Jason Zweig', author: 'Benjamin Graham & Jason Zweig', spineAuthor: 'Graham', w: 120, h: 610, bg: '#8e260d', fg: '#f6efe2', font: 'sans', upper: true },
     { slug: 'manias-panics-crashes', title: 'Manias, Panics, and Crashes', author: 'Charles P. Kindleberger', spineAuthor: 'Kindleberger', w: 62, h: 590, bg: '#d4aa75', fg: '#4f3129', font: 'serif', upper: true },
     { slug: 'money-masters', title: 'The Money Masters', author: 'John Train', spineAuthor: 'Train', w: 56, h: 573, bg: '#c9c5ad', fg: '#141412', font: 'serif', upper: true },
     { slug: 'die-with-zero', title: 'Die with Zero', author: 'Bill Perkins', spineAuthor: 'Perkins', w: 58, h: 587, bg: '#0274ca', fg: '#fde047', font: 'sans', upper: true },

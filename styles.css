@@ -205,6 +205,7 @@ h1, h2, p { margin: 0; }
 
 .site-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 16px;
   margin-top: 40px;

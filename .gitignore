@@ -1,3 +1,4 @@
 _originals/
 .DS_Store
 .env
+.claude/
