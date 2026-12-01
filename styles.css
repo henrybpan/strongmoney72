@@ -365,4 +365,13 @@ h1, h2, p { margin: 0; }
 .latest-letter .row-title { display: block; margin-top: 6px; font-size: clamp(1.5rem, 3vw, 2rem); }
 @media (min-width: 720px) {
   .talks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .talks > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
 }
+
+.section-note { margin: -8px 0 20px; color: var(--muted); font-size: 0.9375rem; }
+.letter-year { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; align-items: baseline; padding: 12px 8px; }
+.letter-dates { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 400 1.0625rem/1.4 var(--serif); }
+.letter-dates a { padding-block: 6px; }
+.letter-dates a:hover { color: var(--accent); }
+.letter caption { padding-bottom: 8px; text-align: left; font: 500 0.9375rem/1.4 var(--sans); }
+@media (min-width: 640px) { .letter-year { grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; } }
