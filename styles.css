@@ -369,9 +369,56 @@ h1, h2, p { margin: 0; }
 }
 
 .section-note { margin: -8px 0 20px; color: var(--muted); font-size: 0.9375rem; }
-.letter-year { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; align-items: baseline; padding: 12px 8px; }
-.letter-dates { display: flex; flex-wrap: wrap; gap: 4px 18px; font: 400 1.0625rem/1.4 var(--serif); }
-.letter-dates a { padding-block: 6px; }
-.letter-dates a:hover { color: var(--accent); }
 .letter caption { padding-bottom: 8px; text-align: left; font: 500 0.9375rem/1.4 var(--sans); }
-@media (min-width: 640px) { .letter-year { grid-template-columns: 52px minmax(0, 1fr); column-gap: 16px; } }
+
+.letters { min-width: 0; }
+.letters .section-note { margin: 0 0 16px; }
+.letters-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.4 var(--sans);
+}
+.letters-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+.letters-status { min-height: 1.4em; margin: 8px 0 0; color: var(--muted); font-size: 0.875rem; }
+.letters-toggle {
+  min-height: 44px;
+  margin: 4px 0 12px;
+  padding: 0 16px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font: 500 0.875rem/1 var(--sans);
+}
+.letters-toggle:hover { background: var(--hover); }
+.letter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 180px), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.letter-card[hidden] { display: none; }
+.letter-card a {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+.letter-card a:hover { background: var(--hover); border-color: var(--muted); }
+.letter-card-date { font: 400 1.125rem/1.3 var(--serif); }
+.letter-card a:hover .letter-card-date { color: var(--accent); }
+.letter-card-text { color: var(--muted); font-size: 0.875rem; line-height: 1.5; }
+.letter-card-text mark { padding: 0 2px; border-radius: 2px; background: color-mix(in srgb, var(--gold) 35%, transparent); color: var(--ink); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

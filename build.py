@@ -3,6 +3,8 @@ import pathlib
 import re
 import subprocess
 
+import letters_index
+
 ROOT = pathlib.Path(__file__).parent
 
 
@@ -21,8 +23,14 @@ def main():
         lambda m: f"{duration(ROOT / 'audio' / (m.group(1) + '.m4a'))} min",
         html,
     )
+    count, first, last, items = letters_index.build(ROOT)
+    html = (
+        html.replace("<!--letters:count-->", str(count))
+        .replace("<!--letters:range-->", f"{first} to {last}")
+        .replace("<!--letters:items-->", items)
+    )
     (ROOT / "index.html").write_text(html)
-    links = re.findall(r'(?:href|src)="((?:docs|audio|letters|assets)/[^"]+|styles\.css|app\.js|favicon\.svg)"', html)
+    links = re.findall(r'(?:href|src)="((?:docs|audio|letters|assets)/[^"]+|styles\.css|app\.js|letters\.js|favicon\.svg)"', html)
     missing = [link for link in links if not (ROOT / link).is_file()]
     if missing:
         raise SystemExit(f"Missing files: {missing}")
