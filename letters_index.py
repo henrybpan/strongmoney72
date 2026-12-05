@@ -7,23 +7,12 @@ import re
 
 DATE_RE = re.compile(r'<header class="letterhead">.*?<p>([A-Z][a-z]+ \d{1,2}, \d{4})</p>\s*</header>', re.S)
 PARA_RE = re.compile(r"<p>(.*?)</p>", re.S)
-EXCERPT_CHARS = 150
 
 
 def plain(fragment):
     text = re.sub(r"<br\s*/?>", " ", fragment)
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
-
-
-def excerpt(body):
-    for raw in PARA_RE.findall(body):
-        text = plain(raw)
-        if len(text) > 40 and not text.startswith("Dear "):
-            if len(text) <= EXCERPT_CHARS:
-                return text
-            return text[:EXCERPT_CHARS].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
-    return ""
 
 
 def read_letter(path):
@@ -37,7 +26,6 @@ def read_letter(path):
         "file": f"letters/{path.name}",
         "date": date,
         "label": f"{date:%B} {date.day}, {date.year}",
-        "excerpt": excerpt(body),
         "text": plain(body),
     }
 
@@ -50,9 +38,9 @@ def load(root):
 def card(letter):
     return (
         f'<li class="letter-card" data-file="{letter["file"]}">'
-        f'<a href="{letter["file"]}">'
-        f'<span class="letter-card-date">{html.escape(letter["label"])}</span>'
-        f'<span class="letter-card-text">{html.escape(letter["excerpt"])}</span>'
+        f'<a class="row" href="{letter["file"]}">'
+        f'<span class="row-lead">{letter["date"].year}</span>'
+        f'<span class="row-title">{html.escape(letter["label"])}</span>'
         f"</a></li>"
     )
 
@@ -62,5 +50,5 @@ def build(root):
     letters = load(root)
     index = [{"f": l["file"], "d": l["label"], "t": l["text"]} for l in letters]
     (root / "letters" / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
-    items = "\n".join(f"          {card(l)}" for l in letters)
+    items = "\n".join(f"          {card(l)}" for l in reversed(letters))
     return len(letters), letters[0]["date"].year, letters[-1]["date"].year, items

@@ -60,16 +60,16 @@
     <section class="section wrap" id="letters" aria-labelledby="letters-h">
       <h2 id="letters-h">Letters</h2>
       <div class="letters">
-        <p class="section-note"><!--letters:count--> letters to partners, <!--letters:range-->, oldest to newest.</p>
+        <p class="section-note"><!--letters:count--> letters to partners, <!--letters:range-->, newest first.</p>
         <div class="letters-search">
           <label class="visually-hidden" for="letter-search">Search the letters</label>
           <input id="letter-search" type="search" placeholder="Search all letters" autocomplete="off" spellcheck="false">
           <p class="letters-status" id="letters-status" aria-live="polite"></p>
         </div>
-        <button class="letters-toggle" id="letters-toggle" type="button" aria-controls="letter-list" aria-expanded="false" hidden>Show all <!--letters:count--> letters</button>
-        <ol class="letter-grid" id="letter-list">
+        <ol class="rows letter-list" id="letter-list">
 <!--letters:items-->
         </ol>
+        <button class="letters-toggle" id="letters-toggle" type="button" aria-controls="letter-list" aria-expanded="false" hidden>Show all <!--letters:count--> letters</button>
       </div>
     </section>
 
